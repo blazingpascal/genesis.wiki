@@ -18,16 +18,22 @@ The types of roles could potentially include:
 
 *This should really be called monoamory but :woman_shrugging: 
 # Why Do We Need It?
-TBD
+This is the stuff that makes persons into characters and adds more narrative into the world.
 
 # How It Interacts With Code
-TBD
+Each Person will have a Role that affects all their choices they make, like relationship, career, and family choices. It will likely be used a lot in Geneology Rules.
 
 # Basic Code Structures
-Classes, methods, not too in-depth (TBD)
+Role class will contain an instance of each of the above roles
+Classes will contain fields holding numerical scores as well as a title for the role. 
+You can create a new role based on two parent roles like genetic traits. 
+I would need to see how the career system and actin point system works.
+Basically a list of "events" that roles can do that may be partial order planners
 
 # Tasks
-TBD
+[] Create Role classes
+[] Create merging class role behavior
+[] Create partial order planners (which deserve their own design page)
 
 # Concerns
-TBD
+This spiraling out of control and it overtaking the other work we've already done.
