@@ -1,0 +1,8 @@
+# Summary
+The Career system is a way of giving our characters a livelihood that touches all other aspects of their life. It offers them a choice of potential jobs, as well as a way of being promoted, fired, and retiring.
+
+# Why Do We Need It?
+The Career system adds more dimensionality to our characters by giving them more to live for than just personal relationships. It will introduce another way of progression for a person's life besides age and relationships. It is also provides ample opportunity for interconnectedness between the various aspects of a person's life, with their [personality traits](link) influencing career choice, their [roles](link) influencing their career trajectory and actions, and their career influencing their relationships and attraction.
+
+#  How It Interacts With Code
+Each person, of working age, will have the ability to find a job with their action points. The job that they choose is based on their personality and archetypical Career Role. Once they have secured a job, starting at an entry-level position, they have opportunity to progress and gain promotions, or do poorly and get fired. They will also have the ability to quit their job, retire, change careers, or become a stay-at-home-parent (or take maternity/paternity leave). All of these actions will happen based on other life events, such as relationship progression, having a child, or reaching a certain age, and they will also be influenced again by personality and Career Role. We will also adapt our attraction system to take into account people's careers as traits that others can be attracted to.
