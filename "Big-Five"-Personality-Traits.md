@@ -5,6 +5,7 @@ This would integrate the "big five" personality traits into the Person model. Th
 * Extraversion
 * Agreeableness
 * Neuroticism
+
 These traits would be used to inform career choices, relationship choices, and other goal-oriented choices.
 
 # Why Do We Need It?
