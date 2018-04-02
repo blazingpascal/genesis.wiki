@@ -21,6 +21,7 @@ IPersonality - Interface
  * double getTraitValue(PersonalityTrait t) - gets a value between 0 and 1
  * IPersonality mergeWith(IPersonality other) - creates a child personality
  * IPersonality generatePersonality(Random r) - generates a random personality, used for founders
+
 PersonalityImpl extends IPersonality
  * private double final openness, conscientiousness, extraversion, agreeableness, neuroticism (this could be a map instead)
  * Obviously implements IPersonality methods
