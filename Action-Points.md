@@ -27,7 +27,7 @@ We use this to figure out a Person's priorities for the the year based on the ty
 
 # Basic Structures 
 ## Distributing Action Points Between Areas
-* If the number of action points varies by Narrative Role, each Narrative Role has an action point value.
+* If the number of action points varies by Narrative Role, each Narrative Role has an action point value. Otherwise, a Combination Role has a static number of action points, the same for each person.
 * A Combination Role will use that value to give each of its other sub roles (Romantic, Platonic, and Career) an action point value.
 ## Distributing Action Points Between Actions
 * Each Role has a partial order planner, which, depending on the kind of role it is, the values inside that role, and a given state, returns an action. The Role has method getNextAction(), which returns the next action from its partial order planner.
@@ -37,8 +37,16 @@ We use this to figure out a Person's priorities for the the year based on the ty
 ## Spending Action Points
 * In the `incrementYear()` method in `AGenesis`, we iterate through the living population, and use methods on each Person's Goals object to populate the pools for each of the methods we call later in the method (lotteries). 
 
+# Tasks
+* separate out some of the platonic vs romantic relationship stuff so it can be called separately 
+* create the partial order planner interface? possibly using a library such as [this one](http://www.philippe-fournier-viger.com/plplan/plplan_example1.php)
+* create each of the partial order planners for each role (Romantic, Platonic, and Career)
+* create the Goals class, and figure out exactly how to populate it with whatever nextAction() gets returned
+* refactor the methods in called in `incrementTime()` in `AGenesis` to iterate over specific pools of people, rather than the whole living population
 
 # Stuff to think about, maybe for later
+
+Should action points be spent when trying to complete an action by entering something into a lottery, or only when that action actually gets completed?
 
 A few ideas as to how Narrative Role fits into all this:
 * Give people action points based on their role. For instance, Heroes and Villains get more action points than Sidekicks and Mooks, who get more than the Distressed, who get more than the Background Characters.
