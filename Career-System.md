@@ -6,3 +6,36 @@ The Career system adds more dimensionality to our characters by giving them more
 
 #  How It Interacts With Code
 Each person, of working age, will have the ability to find a job with their action points. The job that they choose is based on their personality and archetypical Career Role. Once they have secured a job, starting at an entry-level position, they have opportunity to progress and gain promotions, or do poorly and get fired. They will also have the ability to quit their job, retire, change careers, or become a stay-at-home-parent (or take maternity/paternity leave). All of these actions will happen based on other life events, such as relationship progression, having a child, or reaching a certain age, and they will also be influenced again by personality and Career Role. We will also adapt our attraction system to take into account people's careers as traits that others can be attracted to.
+
+# Basic Code Structures
+### CareerManager.java
+This class contains all of the management for an individual person's career. Each person is given a Career instance at birth that will only be used once they are a working age.
+
+- currentJob: the Job that this person currently holds
+- previousJobs: an array of Jobs that this person has held in the past
+- occupation: this person's chosen career path (i.e. Doctor, Journalist)
+
+This class will also implement the management of actions that can be taken in the general career trajectory of the person.
+
+ - chooseCareer: picks a career based on personality and history of jobs once a person has reached a working age
+ - findJob: attempt to get a job in the current career path
+ - retire: leaves a job and does not look for a new one
+ - quitJob: quits current job, looks for new one in same career path
+ - switchCareer: quits current job, looks for one in new career path
+ - takeLeave: takes a leave of absence from the current job (parental leave, sabbatical, medical absence) and returns later in time
+
+### AOccupation.java
+This abstract class will have variants for each career path that determine a person's hiring/firing/job progression. Different occupations look for different personality factors, and some may be harder to progress through.
+
+- interview: evaluate person to see if they get hired (based on personality, job history, random factor)
+- progressJob: increases or decreases performance of the person within their Job based on the person's role and random/occupation-dependent factors
+
+### Job.java
+This class contains all of the information about a specific job a person has held in their life.
+
+- name: the title of the job (e.g. occupation title - Doctor, Journalist - not the specific role at a specific level)
+- level: int 0-9 that determines how far up the path of promotions the person has climbed. 0 is an entry-level position, 9 is CEO or equivalent
+- performance: double 0-1 that determines this person's current amount of job performance. Increasing it to 1 merits a promotion, decreasing it to 0 results in a firing
+- status: active, fired, quit, or onLeave. Useful since jobs will still be on the record of people who have left
+- promote: increase the level if the performance hits 1
+- fire: fire the person if the performance hits 0
