@@ -1,0 +1,46 @@
+# Summary
+
+The Action Point system defines how a Person pursues their goals. Put simply, each action possible has a point value:
+
+* Romantic:
+   * increasing the desire in a particular relationship -> 1pt
+   * progressing a relationship type? -> 3pts
+   * having a child -> 3pts (etc)
+* Platonic:
+   * making a new friend
+   * increasing the regard in a particular relationship
+* Career:
+   * getting a job
+   * getting a promotion
+   * more actions TBD
+
+Each action is associated with a lottery, or a method that gets called in the `incrementTime()` method in `AGenesis`. These action points can be spent with entries to the various lotteries -- adding something into the list of things the method in `incrementTime()` iterates over.
+
+Each person gets a certain number of action points to spend per year. There are two steps to figuring out how a person spends them.
+1. Divide up the points between the different areas, which correspond to the types of roles (Romantic, Platonic, and Career).
+   * done in the Combination Role class, probably on creation (when the person is born)
+2. Choose how to spend those divided action points within each of those areas.
+   * done with the partial order planners of the each of the Role subtypes
+
+# Why do we need it?
+We use this to figure out a Person's priorities for the the year based on the type of person they are, and to make sure a Person can't "have it all" in one year.
+
+# Basic Structures 
+## Distributing Action Points Between Areas
+* If the number of action points varies by Narrative Role, each Narrative Role has an action point value.
+* A Combination Role will use that value to give each of its other sub roles (Romantic, Platonic, and Career) an action point value.
+## Distributing Action Points Between Actions
+* Each Role has a partial order planner, which, depending on the kind of role it is, the values inside that role, and a given state, returns an action. The Role has method getNextAction(), which returns the next action from its partial order planner.
+* A Person has a method getGoals, which returns a Goals object.
+* A Goals object has a bunch of methods that return its entries (or lack of them) to the various lotteries it can enter.
+* A Person populates its Goals object with the output from its Role's getNextAction() method. The amount of time it calls that method, and which role subtypes it calls it on, are determined by the action points for each role.
+## Spending Action Points
+* In the `incrementYear()` method in `AGenesis`, we iterate through the living population, and use methods on each Person's Goals object to populate the pools for each of the methods we call later in the method (lotteries). 
+
+
+# Stuff to think about, maybe for later
+
+A few ideas as to how Narrative Role fits into all this:
+* Give people action points based on their role. For instance, Heroes and Villains get more action points than Sidekicks and Mooks, who get more than the Distressed, who get more than the Background Characters.
+* Have a base probability that a person will succeed at what they try at based on their role. For instance, the Distressed are less likely to succeed at what they try to do.
+* a combination of the above
