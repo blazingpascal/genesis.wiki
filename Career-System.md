@@ -39,3 +39,15 @@ This class contains all of the information about a specific job a person has hel
 - status: active, fired, quit, or onLeave. Useful since jobs will still be on the record of people who have left
 - promote: increase the level if the performance hits 1
 - fire: fire the person if the performance hits 0
+
+# Metrics
+People with high Openness will join the Journalism and Visual Art careers and be less likely to join the Medical and Law Enforcement careers.
+People with high Extraversion will join the Journalism, Law Enforcement, and Teaching careers and avoid the Visual Art career.
+People with high Conscientiousness will join the Medical and Teaching careers and be less likely to join the Visual Art career.
+People with high Agreeableness will join the Medical and Teaching careers.
+People with high Neuroticism are less likely to join the Teaching and Law Enforcement careers.
+
+Workaholics will stay in their occupation longer, advance faster in their careers, and retire later
+Slackers will stay in their occupation longer, get fired more often, and retire later
+Job Security Seekers will stay in their occupation longer and retire later
+Jack Of All Trades will advance faster in their careers
