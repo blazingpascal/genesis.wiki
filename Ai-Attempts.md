@@ -1,4 +1,4 @@
-Partial Order Planners
+# Partial Order Planners
 
 Alice found an open source Java partial order planning library (http://www.philippe-fournier-viger.com/plplan/) and both of us attempted to hack at it to convert it to our needs. I personally tried to have the states be a String form of all the relationships the person had; the actions meeting, befriending, and romancing others; and the pre-conditions stopping persons from trying to romance strangers and more importantly stop them from using more than their allotted action points. Alice and I both ran into issues getting “no solution” from the library and sometime the error was in French. Due to the lateness of the attempt, we stashed it and hoped we could talk to a TA about it. We could not. You can see at least my attempt on the Partial-Order-Roles branch on the repo.
 
