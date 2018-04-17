@@ -52,3 +52,18 @@ A few ideas as to how Narrative Role fits into all this:
 * Give people action points based on their role. For instance, Heroes and Villains get more action points than Sidekicks and Mooks, who get more than the Distressed, who get more than the Background Characters.
 * Have a base probability that a person will succeed at what they try at based on their role. For instance, the Distressed are less likely to succeed at what they try to do.
 * a combination of the above
+
+# Metrics
+With action points, people’s actions should depend on their roles. 
+
+Romantic goals: 
+* People with higher monogamy values should be more likely to have a significant other, or a high desire with one other person
+* People with higher flirtation values should be more likely to have medium desire with a lot of different people
+
+Friendship goals:
+* People with higher friendliness values should be more likely to have more relationships with positive regard values
+* People with higher depth values should be more likely to have a few friends with extremely high regard values
+
+Without action points, people’s actions shouldn’t differ too much, but should be logical.
+* People should only get into romantic relationships with people who were previously their friends 
+* People should be more likely to get married if they have a regard and desire values
